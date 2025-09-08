@@ -1,0 +1,82 @@
+<a href="<?= Backend::url('tnd/wedding/invited/update/'.$record->id) ?>"
+   class="btn btn-sm btn-primary oc-icon-pencil">
+   Edit
+</a>
+
+<button type="button"
+        class="btn btn-sm btn-secondary oc-icon-copy js-copy-btn"
+        data-url="https://weddingku.com/<?= e($record->slug) ?>"
+        data-control="false">
+    Copy URL
+</button>
+
+<button type="button"
+        class="btn btn-sm btn-info oc-icon-envelope js-copy-message"
+        data-name="<?= e($record->name) ?>"
+        data-slug="<?= e($record->slug) ?>"
+        data-control="false">
+    Copy Pesan
+</button>
+
+<script>
+if (!window.__copyBtnBound) { // cegah binding ganda
+    document.addEventListener("click", function(e) {
+        if(e.target.classList.contains("js-copy-btn")) {
+            e.preventDefault();
+            e.stopPropagation();
+            let url = e.target.getAttribute("data-url");
+            navigator.clipboard.writeText(url).then(() => {
+                oc.flashMsg({text: 'URL copied: ' + url, class: 'success'});
+            }).catch(() => {
+                oc.flashMsg({text: 'Failed to copy URL', class: 'error'});
+            });
+        }
+    });
+    window.__copyBtnBound = true; // flag supaya tidak double
+}
+</script>
+
+<script>
+if (!window.__copyMsgBound) {
+    document.addEventListener("click", function(e) {
+        // Copy URL
+        if(e.target.classList.contains("js-copy-btn")) {
+            e.preventDefault();
+            e.stopPropagation();
+            let url = e.target.getAttribute("data-url");
+            navigator.clipboard.writeText(url).then(() => {
+                oc.flashMsg({text: 'URL copied: ' + url, class: 'success'});
+            });
+        }
+
+        // Copy Pesan
+        if(e.target.classList.contains("js-copy-message")) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            let name = e.target.getAttribute("data-name");
+            let slug = e.target.getAttribute("data-slug");
+            let message = 
+`Kepada Yth.
+${name}
+
+OM SWASTIYASTU
+Atas asung kerta wara nugraha Ida Sang Hyang Widhi Wasa, tanpa mengurangi rasa hormat, karena keterbatasan jarak dan waktu, kami bermaksud mengundang Bapak/Ibu/Saudara/I dalam Upacara Manusa Yadnya Pawiwahan (Pernikahan).
+
+Undangan dapat dilihat dengan mengklik url di bawah ini:
+https://weddingku.com/${slug}
+
+Suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/I dan teman-teman dapat hadir pada acara kami dan memberikan doa restu.
+
+Terima kasih.
+OM SHANTI, SHANTI, SHANTI OM`;
+
+            navigator.clipboard.writeText(message).then(() => {
+                oc.flashMsg({text: 'Pesan undangan copied untuk ' + name, class: 'success'});
+            });
+        }
+    });
+
+    window.__copyMsgBound = true;
+}
+</script>

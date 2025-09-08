@@ -1,0 +1,23 @@
+columns:
+    name:
+        label: Name
+        type: text
+        searchable: true
+        sortable: true
+        width: 60%
+    created_at:
+        label: 'Created at'
+        type: text
+        sortable: true
+        width: 20%
+    # copy_slug:
+    #     label: 'Copy URL'
+    #     type: partial
+    #     width: 10%
+    #     path: ~/plugins/tnd/wedding/controllers/copyurl/_copy_url.htm
+    actions:
+        label: Actions
+        type: partial
+        path: ~/plugins/tnd/wedding/controllers/invited/_actions.htm
+        sortable: false
+        width: 20%

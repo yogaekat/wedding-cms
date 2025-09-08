@@ -1,0 +1,18 @@
+fields:
+    name:
+        label: Name
+        span: auto
+        type: text
+    present:
+        label: Present
+        span: auto
+        type: text
+    published:
+        label: Published
+        span: auto
+        type: switch
+    wishes:
+        label: Wishes
+        span: full
+        size: small
+        type: textarea

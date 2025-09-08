@@ -1,0 +1,14 @@
+v1.0.1:
+    - 'Initialize plugin'
+v1.0.2:
+    - 'Created table tnd_wedding_gallery'
+    - builder_table_create_tnd_wedding_gallery.php
+v1.0.3:
+    - 'Created table tnd_wedding_presence'
+    - builder_table_create_tnd_wedding_presence.php
+v1.0.4:
+    - 'Created table tnd_wedding_invited'
+    - builder_table_create_tnd_wedding_invited.php
+v1.0.5:
+    - 'Updated table tnd_wedding_presence'
+    - builder_table_update_tnd_wedding_presence.php

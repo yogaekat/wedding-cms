@@ -1,0 +1,10 @@
+name: Invited
+form: $/tnd/wedding/models/invited/fields.yaml
+modelClass: Tnd\Wedding\Models\Invited
+defaultRedirect: tnd/wedding/invited
+create:
+    redirect: 'tnd/wedding/invited/update/:id'
+    redirectClose: tnd/wedding/invited
+update:
+    redirect: tnd/wedding/invited
+    redirectClose: tnd/wedding/invited

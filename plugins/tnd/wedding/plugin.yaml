@@ -1,0 +1,15 @@
+plugin:
+    name: 'tnd.wedding::lang.plugin.name'
+    description: 'tnd.wedding::lang.plugin.description'
+    author: tnd
+    icon: oc-icon-heart
+    homepage: ''
+navigation:
+    invited:
+        label: Invitation
+        url: tnd/wedding/invited
+        icon: icon-envelope
+    presence:
+        label: Presence
+        url: tnd/wedding/presence
+        icon: icon-comments

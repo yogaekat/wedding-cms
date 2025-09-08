@@ -1,0 +1,24 @@
+<?php
+    $fullUrl = 'https://weddingku.com/' . $record->slug;
+?>
+<a  href="javascript:;" 
+    class="btn btn-sm btn-secondary oc-icon-copy js-copy-btn"
+    data-url="<?= e($fullUrl) ?>"
+    data-control="false">
+    Copy URL
+</a>
+
+<script>
+    document.addEventListener("click", function(e) {
+        if(e.target.classList.contains("js-copy-btn")) {
+            e.preventDefault(); // cegah aksi lain
+            e.stopPropagation(); // cegah trigger row click
+            let url = e.target.getAttribute("data-url");
+            navigator.clipboard.writeText(url).then(() => {
+                oc.flashMsg({text: 'URL copied: ' + url, class: 'success'});
+            }).catch(() => {
+                oc.flashMsg({text: 'Failed to copy URL', class: 'error'});
+            });
+        }
+    });
+</script>

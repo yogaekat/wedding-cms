@@ -1,0 +1,19 @@
+columns:
+    name:
+        label: Name
+        type: text
+        searchable: true
+        sortable: true
+    present:
+        label: Present
+        type: text
+        sortable: true
+    published:
+        label: Published
+        type: text
+        sortable: true
+        select: 'IF(published = 1, "YES", "NO")'
+    created_at:
+        label: 'Created at'
+        type: text
+        sortable: true

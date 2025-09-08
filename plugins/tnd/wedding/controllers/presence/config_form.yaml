@@ -1,0 +1,10 @@
+name: Presence
+form: $/tnd/wedding/models/presence/fields.yaml
+modelClass: Tnd\Wedding\Models\Presence
+defaultRedirect: tnd/wedding/presence
+create:
+    redirect: 'tnd/wedding/presence/update/:id'
+    redirectClose: tnd/wedding/presence
+update:
+    redirect: tnd/wedding/presence
+    redirectClose: tnd/wedding/presence
